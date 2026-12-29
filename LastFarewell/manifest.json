@@ -1,0 +1,27 @@
+{
+  "Name": "Last Farewell",
+  "Version": "0.6.1.3",
+  "Id": "LocalAI.LastFarewell",
+  "MinimumGameVersion": "1.1.2.9",
+  "Description": "Dead beavers are brought home and cared for: in a grove of birches (Folktails) or at a forge (Iron Teeth). Elders spend their last two days in a porch or a club, and a digging helper speeds things up.",
+  "RequiredMods": [
+    {
+      "Id": "Harmony",
+      "MinimumVersion": "2.4.1"
+    },
+    {
+      "Id": "LocalAI.BeaverKit",
+      "MinimumVersion": "0.5.0.0"
+    }
+  ],
+  "OptionalMods": [
+    {
+      "Id": "eMka.ModSettings",
+      "MinimumVersion": "1.1.1"
+    },
+    {
+      "Id": "LocalAI.TimberbornBetterToolbar",
+      "MinimumVersion": "0.6.8.0"
+    }
+  ]
+}

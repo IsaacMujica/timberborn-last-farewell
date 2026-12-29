@@ -1,0 +1,15 @@
+{
+  "BeaverLookSpec": {
+    "Id": "LastFarewell.KeeperHat.Folktails",
+    "Factions": [
+      "Folktails"
+    ],
+    "Age": "Adult",
+    "Workplaces": [
+      "FarewellGrove.Folktails",
+      "DiggingBurrow.Folktails"
+    ],
+    "Priority": 10,
+    "HatModel": "JobHats/LastFarewell.KeeperHat.Folktails.Model.blueprint"
+  }
+}

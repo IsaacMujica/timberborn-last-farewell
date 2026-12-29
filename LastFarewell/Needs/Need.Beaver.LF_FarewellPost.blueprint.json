@@ -1,0 +1,20 @@
+{
+  "NeedSpec": {
+    "Id": "LF_FarewellPost",
+    "BackwardCompatibleIds": [],
+    "Order": 75,
+    "NeedGroupId": "Aesthetics",
+    "CharacterType": "Beaver",
+    "StartingValue": 0.0,
+    "MinimumValue": 0.0,
+    "MaximumValue": 1.0,
+    "DailyDelta": -0.3,
+    "ImportanceMultiplier": 1.0,
+    "Effectiveness": 1.0,
+    "Wastable": true,
+    "HoursWarningThreshold": 0.0,
+    "DisplayNameLocKey": "LastFarewell.Need.Farewell",
+    "FavorableWellbeing": 2,
+    "UnfavorableWellbeing": 0
+  }
+}

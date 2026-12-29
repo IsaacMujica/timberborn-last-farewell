@@ -1,0 +1,15 @@
+{
+  "BeaverLookSpec": {
+    "Id": "LastFarewell.KeeperHat.IronTeeth",
+    "Factions": [
+      "IronTeeth"
+    ],
+    "Age": "Adult",
+    "Workplaces": [
+      "FarewellForge.IronTeeth",
+      "PitDrill.IronTeeth"
+    ],
+    "Priority": 10,
+    "HatModel": "JobHats/LastFarewell.KeeperHat.IronTeeth.Model.blueprint"
+  }
+}

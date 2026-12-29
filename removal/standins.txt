@@ -1,0 +1,7 @@
+FarewellGrove.Folktails=Agora.Folktails
+FarewellForge.IronTeeth=Smelter.IronTeeth
+EldersPorch.Folktails=Campfire.Folktails
+OldHandsClub.IronTeeth=Barrack.IronTeeth
+DiggingBurrow.Folktails=LargePile.Folktails
+PitDrill.IronTeeth=GearWorkshop.IronTeeth
+NamePost.IronTeeth=DecorativeClock.IronTeeth

@@ -1,0 +1,10 @@
+{
+  "TemplateCollectionSpec": {
+    "CollectionId": "Buildings.Folktails",
+    "Blueprints#append": [
+      "Buildings/LastFarewell/FarewellGrove/FarewellGrove.Folktails.blueprint",
+      "Buildings/LastFarewell/EldersPorch/EldersPorch.Folktails.blueprint",
+      "Buildings/LastFarewell/DiggingBurrow/DiggingBurrow.Folktails.blueprint"
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "NeedSpec": {
+    "Id": "LF_Unease",
+    "BackwardCompatibleIds": [],
+    "Order": 65,
+    "NeedGroupId": "BasicNeeds",
+    "CharacterType": "Beaver",
+    "StartingValue": 0.0,
+    "MinimumValue": -1.0,
+    "MaximumValue": 0.0,
+    "DailyDelta": 0.75,
+    "ImportanceMultiplier": 1.0,
+    "Effectiveness": 1.0,
+    "Wastable": true,
+    "HoursWarningThreshold": 0.0,
+    "DisplayNameLocKey": "LastFarewell.Need.Unease",
+    "FavorableWellbeing": 0,
+    "UnfavorableWellbeing": -1
+  },
+  "InactiveHiddenNeedSpec": {}
+}

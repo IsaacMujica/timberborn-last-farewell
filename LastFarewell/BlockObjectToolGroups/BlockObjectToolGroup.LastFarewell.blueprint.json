@@ -1,0 +1,9 @@
+{
+  "BlockObjectToolGroupSpec": {
+    "Id": "LastFarewell",
+    "Order": 102,
+    "NameLocKey": "LastFarewell.ToolGroup",
+    "Icon": "Sprites/LastFarewell/ToolGroup",
+    "FallbackGroup": false
+  }
+}

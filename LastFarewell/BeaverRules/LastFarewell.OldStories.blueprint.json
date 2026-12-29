@@ -1,0 +1,12 @@
+{
+  "BeaverRuleSpec": {
+    "Id": "LastFarewell.OldStories",
+    "Factions": [
+      "Folktails"
+    ],
+    "Age": "Adult",
+    "NeedsOff": [
+      "LF_OldStories"
+    ]
+  }
+}

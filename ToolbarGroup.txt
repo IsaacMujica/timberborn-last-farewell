@@ -1,0 +1,8 @@
+[LastFarewell]
+FarewellForge.IronTeeth
+FarewellGrove.Folktails
+EldersPorch.Folktails
+OldHandsClub.IronTeeth
+DiggingBurrow.Folktails
+PitDrill.IronTeeth
+NamePost.IronTeeth

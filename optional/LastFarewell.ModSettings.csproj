@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <Version>0.6.1.3</Version>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>LastFarewell.ModSettings</AssemblyName>
+    <PathMap>$(MSBuildProjectDirectory)=/src</PathMap>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <!-- The Steam library that holds Timberborn: dotnet build -c Release -p:SteamLibrary=D:/SteamLibrary -->
+    <SteamLibrary Condition="'$(SteamLibrary)' == ''">C:/Program Files (x86)/Steam</SteamLibrary>
+    <TimberbornManagedDirectory Condition="'$(TimberbornManagedDirectory)' == ''">$(SteamLibrary)/steamapps/common/Timberborn/Timberborn_Data/Managed</TimberbornManagedDirectory>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="FarewellModSettings.cs" />
+    <GameReference Include="Bindito.Core;Timberborn.Modding;Timberborn.SettingsSystem" />
+    <Reference Include="@(GameReference)" HintPath="$(TimberbornManagedDirectory)/%(Identity).dll" Private="false" />
+    <!-- The real Mod Settings DLLs from its Workshop folder, or the signature-only stand-in in ../stubs. -->
+    <Reference Include="ModSettings.Core" HintPath="$(ModSettingsDirectory)/ModSettings.Core.dll" Private="false" />
+    <Reference Include="LastFarewell" HintPath="$(FarewellAssembly)" Private="false" />
+  </ItemGroup>
+</Project>
