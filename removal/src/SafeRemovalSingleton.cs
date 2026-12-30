@@ -8,6 +8,7 @@ using Timberborn.Common;
 using Timberborn.EntitySystem;
 using Timberborn.GameFactionSystem;
 using Timberborn.SingletonSystem;
+using Timberborn.TerrainSystem;
 using Timberborn.WorldPersistence;
 using Timberborn.WorldSerialization;
 using UnityEngine;
@@ -34,14 +35,16 @@ namespace SafeRemoval
         private readonly EntityRegistry _entityRegistry;
         private readonly IBlockService _blockService;
         private readonly FactionService _factionService;
+        private readonly ITerrainService _terrainService;
 
         public SafeRemovalSingleton(ISerializedWorldSupplier serializedWorldSupplier, EntityRegistry entityRegistry, IBlockService blockService,
-            FactionService factionService)
+            FactionService factionService, ITerrainService terrainService)
         {
             _serializedWorldSupplier = serializedWorldSupplier;
             _entityRegistry = entityRegistry;
             _blockService = blockService;
             _factionService = factionService;
+            _terrainService = terrainService;
         }
 
         public void Save(ISingletonSaver singletonSaver)
@@ -98,7 +101,8 @@ namespace SafeRemoval
             var pieces = ruins.Where(ruin => !carrying.Contains(ruin.Key)).Select(ruin => new ScrapPiece(
                 ruin.Key.PositionedBlocks.GetOccupiedCoordinates().ToList(), ruin.Key.PositionedBlocks.GetFoundationCoordinates().ToList(),
                 scrapById[ruin.Value])).ToList();
-            var columns = ScrapColumns.Plan(pieces, cell => _blockService.GetObjectsAt(cell).All(other => ruins.ContainsKey(other) && !carrying.Contains(other)));
+            var columns = ScrapColumns.Plan(pieces, cell => _blockService.GetObjectsAt(cell).All(other => ruins.ContainsKey(other) && !carrying.Contains(other)),
+                cell => _blockService.Contains(cell) && !_terrainService.Underground(cell) && !_blockService.AnyObjectAt(cell));
             return new ScrapRuins(columns, carrying.Select(ruin => ruins[ruin]).ToHashSet());
         }
 

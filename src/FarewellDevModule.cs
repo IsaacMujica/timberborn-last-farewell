@@ -27,9 +27,9 @@ namespace LastFarewell
         }
 
         public DevModuleDefinition GetDefinition() => new DevModuleDefinition.Builder()
-            .AddMethod(DevMethod.Create("Last Farewell: selected beaver has 1.5 days left", () => SetDaysLeft(1.5f)))
-            .AddMethod(DevMethod.Create("Last Farewell: selected beaver dies of old age now", DieOfOldAge))
-            .AddMethod(DevMethod.Create("Last Farewell: 4 days pass for the birches of the selected grove", PassDays))
+            .AddMethod(DevMethod.Create("Beaver Last Farewell: selected beaver has 1.5 days left", () => SetDaysLeft(1.5f)))
+            .AddMethod(DevMethod.Create("Beaver Last Farewell: selected beaver dies of old age now", DieOfOldAge))
+            .AddMethod(DevMethod.Create("Beaver Last Farewell: 4 days pass for the birches of the selected grove", PassDays))
             .Build();
 
         private void SetDaysLeft(float days)

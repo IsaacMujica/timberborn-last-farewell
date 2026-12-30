@@ -36,7 +36,8 @@ namespace SafeRemoval
     }
 
     /// Keeps the scrap metal of map ruins in a save without the mod, in ruin columns of the base game on the same tiles.
-    /// A column holds 15 per level and has at most 8 levels, so of ruins with several pieces per cell a part is left out.
+    /// A column holds 15 per level and has at most 8 levels. Where several pieces share a tile, such as a wall and a floor, it
+    /// grows into the free cells above. Only what finds no room there either is left out.
     public static class ScrapColumns
     {
         public const int PerLevel = 15;
@@ -50,10 +51,12 @@ namespace SafeRemoval
             public int Room => Levels * PerLevel - Scrap;
         }
 
-        /// isFree: nothing else stands in this cell
-        public static List<ScrapColumn> Plan(IReadOnlyCollection<ScrapPiece> pieces, Func<Vector3Int, bool> isFree)
+        /// isFree: nothing else stands in this cell of a ruin. isEmpty: a column may grow into this cell, so it is on the map,
+        /// above the ground, and nothing at all stands there.
+        public static List<ScrapColumn> Plan(IReadOnlyCollection<ScrapPiece> pieces, Func<Vector3Int, bool> isFree, Func<Vector3Int, bool> isEmpty)
         {
             var places = FindPlaces(pieces, isFree);
+            var tooMuch = new List<(List<Place> Own, int Left)>();
             foreach (var piece in pieces.Where(piece => piece.Scrap > 0))
             {
                 var own = piece.Cells.Select(cell => places.TryGetValue(cell, out var place) ? place : null).Where(place => place != null)
@@ -66,11 +69,41 @@ namespace SafeRemoval
                     own[k].Scrap += share;
                     left -= share;
                 }
+
+                if (left > 0) tooMuch.Add((own, left));
             }
 
+            // Only now, so that no column grows while a later piece still leaves room in it.
+            foreach (var (own, left) in tooMuch) FindMoreRoom(places, own, left, isEmpty);
             return places.Values.Distinct().Where(place => place.Scrap > 0)
                 .Select(place => new ScrapColumn(place.Bottom, (place.Scrap + PerLevel - 1) / PerLevel, place.Scrap)).ToList();
         }
+
+        private static void FindMoreRoom(Dictionary<Vector3Int, Place> places, List<Place> own, int left, Func<Vector3Int, bool> isEmpty)
+        {
+            while (left > 0)
+            {
+                // The lowest one first, so that no column stands out more than it must.
+                var place = own.OrderBy(one => one.Levels).FirstOrDefault(one => one.Room > 0 || CanGrow(places, one, isEmpty));
+                if (place == null) return;
+                if (place.Room == 0)
+                {
+                    places.Add(Above(place), place);
+                    place.Levels++;
+                }
+
+                var share = Math.Min(place.Room, left);
+                place.Scrap += share;
+                left -= share;
+            }
+        }
+
+        private static bool CanGrow(Dictionary<Vector3Int, Place> places, Place place, Func<Vector3Int, bool> isEmpty)
+        {
+            return place.Levels < Highest && !places.ContainsKey(Above(place)) && isEmpty(Above(place));
+        }
+
+        private static Vector3Int Above(Place place) => place.Bottom + new Vector3Int(0, 0, place.Levels);
 
         private static Dictionary<Vector3Int, Place> FindPlaces(IReadOnlyCollection<ScrapPiece> pieces, Func<Vector3Int, bool> isFree)
         {

@@ -49,7 +49,7 @@ namespace Timberborn.TimeSystem
     public interface IDayNightCycle { int DayNumber => 8; float PartialDayNumber => 8; float DayNumberHoursFromNow(float hours) => 8 + hours / 24; }
 }
 namespace Timberborn.EntitySystem { }
-namespace Timberborn.SingletonSystem { public interface ILoadableSingleton { void Load(); } }
+namespace Timberborn.SingletonSystem { public interface ILoadableSingleton { void Load(); } public interface IPostLoadableSingleton { void PostLoad(); } }
 namespace BeaverKit
 {
     using Timberborn.BaseComponentSystem;
@@ -86,6 +86,19 @@ namespace Timberborn.Persistence
 namespace Timberborn.WorldPersistence
 {
     public record ComponentKey(string Name);
+    public record SingletonKey(string Name);
+    public interface ISaveableSingleton { void Save(ISingletonSaver saver); }
+    public interface ISingletonSaver { Persistence.IObjectSaver GetSingleton(SingletonKey key); }
+    public interface ISingletonLoader { bool TryGetSingleton(SingletonKey key, out Persistence.IObjectLoader loader); }
+    /// <summary>A save with one list of names, or without any.</summary>
+    public class TownSave : ISingletonSaver, ISingletonLoader, Persistence.IObjectSaver
+    {
+        public List<string> Names;
+        public Persistence.IObjectSaver GetSingleton(SingletonKey key) => this;
+        public bool TryGetSingleton(SingletonKey key, out Persistence.IObjectLoader loader) { loader = Names == null ? null : new Loader(0, Names); return Names != null; }
+        public void Set(Persistence.PropertyKey<int> key, int value) { }
+        public void Set(Persistence.ListKey<string> key, List<string> value) => Names = value;
+    }
     public interface IPersistentEntity { }
     public interface IEntitySaver { Persistence.IObjectSaver GetComponent(ComponentKey key); }
     public interface IEntityLoader { bool TryGetComponent(ComponentKey key, out Persistence.IObjectLoader loader); }
@@ -101,5 +114,5 @@ namespace Timberborn.WorldPersistence
 namespace LastFarewell
 {
     public class CareJob : Timberborn.BaseComponentSystem.BaseComponent { }
-    public class OpenPlaces { public void Tell() { } }
+    public class OpenPlaces { public int Told; public void Tell() => Told++; }
 }

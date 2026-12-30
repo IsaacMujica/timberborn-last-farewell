@@ -4,7 +4,8 @@
     "Blueprints#append": [
       "Buildings/LastFarewell/FarewellGrove/FarewellGrove.Folktails.blueprint",
       "Buildings/LastFarewell/EldersPorch/EldersPorch.Folktails.blueprint",
-      "Buildings/LastFarewell/DiggingBurrow/DiggingBurrow.Folktails.blueprint"
+      "Buildings/LastFarewell/DiggingBurrow/DiggingBurrow.Folktails.blueprint",
+      "Buildings/LastFarewell/MemoryTree/MemoryTree.Folktails.blueprint"
     ]
   }
 }

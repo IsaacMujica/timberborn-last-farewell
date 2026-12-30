@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using Timberborn.BlueprintSystem;
 
 namespace LastFarewell
@@ -52,6 +53,18 @@ namespace LastFarewell
 
     /// <summary>Iron Teeth: shows the last names of the forges, and works only once there are some.</summary>
     public sealed record LastFarewellNamePostSpec : ComponentSpec;
+
+    /// <summary>Every name of the town, one per district. The parts #Ring1, #Ring2 and so on appear as the names grow.</summary>
+    public sealed record LastFarewellMemorialSpec : ComponentSpec
+    {
+        /// <summary>The number of names for each ring.</summary>
+        [Serialize] public ImmutableArray<int> RingsAt { get; init; }
+
+        [Serialize] public string NextRingLocKey { get; init; }
+
+        /// <summary>Degrees a second for the part #Drum, at full power. 0: nothing turns.</summary>
+        [Serialize] public float TurnSpeed { get; init; }
+    }
 
     /// <summary>Beside a <see cref="LastFarewellGroveSpec"/>: the worker also digs hollows for the groves of the district, and dirt.</summary>
     public sealed record LastFarewellDiggerSpec : ComponentSpec

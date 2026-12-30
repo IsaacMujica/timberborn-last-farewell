@@ -66,9 +66,14 @@ namespace LastFarewell
         private static readonly PropertyKey<int> CountKey = new PropertyKey<int>("Count");
 
         private readonly OpenPlaces _open;
+        private readonly TownNames _town;
         private readonly List<Farewell> _names = new List<Farewell>();
 
-        public FarewellBook(OpenPlaces open) => _open = open;
+        public FarewellBook(OpenPlaces open, TownNames town)
+        {
+            _open = open;
+            _town = town;
+        }
 
         public IReadOnlyList<Farewell> Names => _names;
 
@@ -82,6 +87,7 @@ namespace LastFarewell
             Count++;
             _names.Insert(0, farewell);
             if (_names.Count > NamesKept) _names.RemoveAt(NamesKept);
+            _town.Write(farewell);
             _open.Tell();
         }
 
@@ -106,6 +112,8 @@ namespace LastFarewell
                 Count -= _names.RemoveAll(farewell.IsSameBeaver);
                 _names.Add(farewell);
             }
+
+            foreach (var name in _names) _town.Find(new TownName(name.Name, name.Age, name.Day));
         }
     }
 }

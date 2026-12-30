@@ -66,7 +66,7 @@ var here = new Vector3();
     Check("a deleted body is forgotten", !registry.IsTaken(body));
 }
 {   Farewell Who(string name, int age, int day, string why = " died of old age.") => new(name, age, day, 0, name + why);
-    FarewellBook Load(int count, params Farewell[] names) { var book = new FarewellBook(new OpenPlaces()); book.Load(new Loader(count, names.Select(n => n.ToText()).ToList())); return book; }
+    FarewellBook Load(int count, params Farewell[] names) { var book = new FarewellBook(new OpenPlaces(), new TownNames(new TownSave(), new OpenPlaces())); book.Load(new Loader(count, names.Select(n => n.ToText()).ToList())); return book; }
     var book = Load(4, Who("Donudor", 41, 9), Who("Mira", 12, 9), Who("Donudor", 40, 8), Who("Oak", 30, 3));
     Check("a double name is written once, with the first day", book.Names.Count == 3 && book.Names.Single(n => n.Name == "Donudor").Day == 8);
     Check("order kept, newest first", string.Join(",", book.Names.Select(n => n.Name)) == "Mira,Donudor,Oak");
@@ -74,6 +74,46 @@ var here = new Vector3();
     Check("someone else with the same name stays", Load(2, Who("Mira", 12, 30), Who("Mira", 44, 9)).Count == 2);
     Check("another cause stays", Load(2, Who("Mira", 12, 9, " starved."), Who("Mira", 12, 9)).Count == 2);
     Check("older farewells beyond the book still count", Load(80, Who("Mira", 12, 9), Who("Mira", 12, 8)).Count == 79);
+}
+{   // the names of the whole town
+    var open = new OpenPlaces();
+    TownNames Start(TownSave save) { var town = new TownNames(save, open); town.Load(); return town; }
+    Farewell Who(string name, int age, int day) => new(name, age, day, 0, name + " died of old age.");
+    string Order(TownNames town) => string.Join(",", town.All.Select(n => n.Name));
+
+    var save = new TownSave();
+    var first = Start(save); first.PostLoad();
+    var book = new FarewellBook(open, first);
+    for (var k = 1; k <= 120; k++) book.Write(Who("B" + k, 40 + k % 9, k));
+    Check("the book keeps 50 names, the town all 120", book.Names.Count == 50 && first.All.Count == 120);
+    Check("with age and day", first.All[0].Equals(new TownName("B1", 41, 1)) && first.All[119].Day == 120);
+    first.Save(save);
+    var second = Start(save);
+    new FarewellBook(open, second).Load(new Loader(120, book.Names.Select(n => n.ToText()).ToList()));
+    second.PostLoad();
+    Check("the same after loading, and the books add nothing twice", second.All.SequenceEqual(first.All));
+
+    var old = Start(new TownSave());
+    new FarewellBook(open, old).Load(new Loader(3, new[] { Who("Oak", 30, 9), Who("Mira", 12, 3) }.Select(n => n.ToText()).ToList()));
+    new FarewellBook(open, old).Load(new Loader(3, new[] { Who("Elm", 33, 5) }.Select(n => n.ToText()).ToList()));
+    var told = open.Told;
+    old.PostLoad();
+    Check("a town from before has the names still in its books, oldest first", Order(old) == "Mira,Elm,Oak");
+    Check("and everybody hears of it", open.Told == told + 1);
+
+    // saved without the mod: the list of the town is gone, the copy in the memorial came back with the building
+    var back = Start(new TownSave());
+    foreach (var name in TownNames.Read(first.ToTexts())) back.Find(name);
+    new FarewellBook(open, back).Load(new Loader(120, book.Names.Select(n => n.ToText()).ToList()));
+    foreach (var name in TownNames.Read(first.ToTexts())) back.Find(name); // a second district's memorial has the same copy
+    back.PostLoad();
+    Check("the mod put back: all 120 again, none twice", back.All.SequenceEqual(first.All));
+
+    var empty = new TownSave(); var none = Start(empty); none.PostLoad(); none.Save(empty);
+    var later = Start(empty); later.Find(new TownName("Ghost", 1, 1)); later.PostLoad();
+    Check("an empty list counts as a list", later.All.Count == 0);
+    Check("odd names survive", TownName.TryRead(new TownName("A\tb ñ", 3, 4).ToText(), out var odd) && odd.Name == "A\tb ñ" && odd.Age == 3);
+    Check("a broken line is left out", !TownNames.Read(new[] { "x", "1\t2" }).Any());
 }
 Console.WriteLine(failed == 0 ? "ALL PASSED" : failed + " FAILED");
 return failed;

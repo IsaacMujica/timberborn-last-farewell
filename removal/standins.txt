@@ -5,3 +5,5 @@ OldHandsClub.IronTeeth=Barrack.IronTeeth
 DiggingBurrow.Folktails=LargePile.Folktails
 PitDrill.IronTeeth=GearWorkshop.IronTeeth
 NamePost.IronTeeth=DecorativeClock.IronTeeth
+MemoryTree.Folktails=FarmerMonument.Folktails
+RollOfNames.IronTeeth=LaborerMonument.IronTeeth

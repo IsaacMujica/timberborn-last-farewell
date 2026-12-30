@@ -15,7 +15,7 @@
   <ItemGroup>
     <Compile Include="src/**/*.cs" />
     <EmbeddedResource Include="$(StandInMap)" LogicalName="standins.txt" />
-    <GameReference Include="UnityEngine.CoreModule;Bindito.Core;Timberborn.BaseComponentSystem;Timberborn.BlockSystem;Timberborn.EntitySystem;Timberborn.FactionSystem;Timberborn.GameFactionSystem;System.Collections.Immutable;Timberborn.Common;Timberborn.Coordinates;Timberborn.Persistence;Timberborn.SerializationSystem;Timberborn.SingletonSystem;Timberborn.Versioning;Timberborn.WorldPersistence;Timberborn.WorldSerialization" />
+    <GameReference Include="UnityEngine.CoreModule;Bindito.Core;Timberborn.BaseComponentSystem;Timberborn.BlockSystem;Timberborn.EntitySystem;Timberborn.FactionSystem;Timberborn.GameFactionSystem;System.Collections.Immutable;Timberborn.Common;Timberborn.Coordinates;Timberborn.Persistence;Timberborn.SerializationSystem;Timberborn.SingletonSystem;Timberborn.TerrainSystem;Timberborn.Versioning;Timberborn.WorldPersistence;Timberborn.WorldSerialization" />
     <Reference Include="@(GameReference)" HintPath="$(TimberbornManagedDirectory)/%(Identity).dll" Private="false" />
   </ItemGroup>
 </Project>

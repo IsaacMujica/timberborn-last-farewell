@@ -8,6 +8,7 @@ using Timberborn.Debugging;
 using Timberborn.Emptying;
 using Timberborn.EntityPanelSystem;
 using Timberborn.Hauling;
+using Timberborn.Illumination;
 using Timberborn.LaborSystem;
 using Timberborn.ModManagerScene;
 using Timberborn.SimpleOutputBuildings;
@@ -49,6 +50,11 @@ namespace LastFarewell
             Bind<CarriedBodies>().AsSingleton();
             Bind<Elders>().AsSingleton();
             Bind<OpenPlaces>().AsSingleton();
+            Bind<TownNames>().AsSingleton();
+            Bind<Memorials>().AsSingleton();
+            Bind<MemorialFragment>().AsSingleton();
+            Bind<Memorial>().AsTransient();
+            Bind<DrumTurner>().AsTransient();
             Bind<Neighbours>().AsSingleton();
             Bind<Unease>().AsSingleton();
             Bind<NamePostFragment>().AsSingleton();
@@ -101,6 +107,10 @@ namespace LastFarewell
 
             builder.AddDecorator<LastFarewellElderPlaceSpec, ElderPlace>();
             builder.AddDecorator<LastFarewellNamePostSpec, NamePost>();
+
+            builder.AddDecorator<LastFarewellMemorialSpec, Illuminator>();
+            builder.AddDecorator<LastFarewellMemorialSpec, Memorial>();
+            builder.AddDecorator<LastFarewellMemorialSpec, DrumTurner>();
             return builder.Build();
         }
 
@@ -122,12 +132,14 @@ namespace LastFarewell
             private readonly FarewellFragment _fragment;
             private readonly ElderFragment _elderFragment;
             private readonly NamePostFragment _postFragment;
+            private readonly MemorialFragment _memorialFragment;
 
-            public Panels(FarewellFragment fragment, ElderFragment elderFragment, NamePostFragment postFragment)
+            public Panels(FarewellFragment fragment, ElderFragment elderFragment, NamePostFragment postFragment, MemorialFragment memorialFragment)
             {
                 _fragment = fragment;
                 _elderFragment = elderFragment;
                 _postFragment = postFragment;
+                _memorialFragment = memorialFragment;
             }
 
             public EntityPanelModule Get()
@@ -136,6 +148,7 @@ namespace LastFarewell
                 builder.AddMiddleFragment(_fragment);
                 builder.AddMiddleFragment(_elderFragment);
                 builder.AddMiddleFragment(_postFragment);
+                builder.AddMiddleFragment(_memorialFragment);
                 return builder.Build();
             }
         }

@@ -6,3 +6,5 @@ OldHandsClub.IronTeeth
 DiggingBurrow.Folktails
 PitDrill.IronTeeth
 NamePost.IronTeeth
+MemoryTree.Folktails
+RollOfNames.IronTeeth

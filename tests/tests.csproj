@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- Runs the real BodyRegistry.cs and FarewellBook.cs against small stand-ins of the game's classes: dotnet run -->
+  <!-- Runs the real BodyRegistry.cs, FarewellBook.cs and TownNames.cs against small stand-ins of the game's classes: dotnet run -->
   <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><LangVersion>latest</LangVersion><NoWarn>CS0649;CS0169</NoWarn></PropertyGroup>
   <ItemGroup>
-    <Compile Include="../src/BodyRegistry.cs;../src/FarewellBook.cs" />
+    <Compile Include="../src/BodyRegistry.cs;../src/FarewellBook.cs;../src/TownNames.cs" />
   </ItemGroup>
 </Project>

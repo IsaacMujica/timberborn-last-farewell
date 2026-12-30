@@ -3,7 +3,8 @@
     "CollectionId": "IronTeeth",
     "Needs#append": [
       "LF_FarewellPost",
-      "LF_Unease"
+      "LF_Unease",
+      "LF_Memorial"
     ]
   }
 }
